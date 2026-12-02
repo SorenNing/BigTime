@@ -333,9 +333,10 @@ static double AxsLerp(double from, double to, double t) {
 #pragma mark - Source label sync
 
 /// -[AxsClockGlassView axs_updateWallpaperSourceIfNeeded] @ 0x13b20
-- (void)axs_updateWallpaperSourceIfNeeded {
+- (BOOL)axs_updateWallpaperSourceIfNeeded {
     // The original only refreshes the wallpaper source on demand; there is no
-    // cached source to invalidate here, so the method is a no-op in this build.
+    // cached source to invalidate here, so report no change.
+    return NO;
 }
 
 /// -[AxsClockGlassView axs_placeFrame:fromLabel:] @ 0x160cc

@@ -21,8 +21,8 @@ NS_ASSUME_NONNULL_BEGIN
     id _displayCTFont;
     long long _displayAlignment;
     double _displayTopInset;
-    UIView * _clockHost;
-    UILabel * _sourceLabel;
+    __weak UIView * _clockHost;
+    __weak UILabel * _sourceLabel;
     unsigned long long _sourceConfigurationGeneration;
     unsigned long long _sourceFontGeneration;
     double _cachedNearestNotificationTop;
@@ -82,7 +82,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) double cachedMaskTopInset;
 @property (nonatomic) double cachedMaskEmbolden;
 @property (strong, nonatomic) UIImage * cachedMaskImage;
-@property (strong, nonatomic) UIBezierPath * cachedMaskGlyphPath;
+@property (strong, nonatomic, nullable) UIBezierPath * cachedMaskGlyphPath;
 @property (nonatomic) unsigned long long cachedMaskFontGeneration;
 
 - (BOOL)axs_updateWallpaperSourceIfNeeded;
@@ -170,8 +170,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setCachedMaskEmbolden:(double)arg1;
 - (UIImage *)cachedMaskImage;
 - (void)setCachedMaskImage:(UIImage *)arg1;
-- (UIBezierPath *)cachedMaskGlyphPath;
-- (void)setCachedMaskGlyphPath:(UIBezierPath *)arg1;
+- (UIBezierPath * _Nullable)cachedMaskGlyphPath;
+- (void)setCachedMaskGlyphPath:(UIBezierPath * _Nullable)arg1;
 - (unsigned long long)cachedMaskFontGeneration;
 - (void)setCachedMaskFontGeneration:(unsigned long long)arg1;
 
