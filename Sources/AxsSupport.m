@@ -8,6 +8,7 @@
 
 #import "AxsSupport.h"
 #import "AxsConfig.h"
+#import <objc/message.h>
 
 NSString *const kAxsKeyEnabled = @"BigTime.Enabled";
 NSString *const kAxsKeyClockEnabled = @"BigTime.Clock.Enabled";
@@ -203,7 +204,7 @@ void AxsApplyDefaultsIfNeeded(id payload) {
     }
     dispatch_async(AxsPrefsQueue(), ^{
         if ([payload respondsToSelector:NSSelectorFromString(@"updateSpecular")]) {
-            [(id)payload performSelector:NSSelectorFromString(@"updateSpecular")];
+            ((void (*)(id, SEL))objc_msgSend)(payload, NSSelectorFromString(@"updateSpecular"));
         }
     });
 }

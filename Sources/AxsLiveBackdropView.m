@@ -5,6 +5,7 @@
 
 #import "AxsLiveBackdropView.h"
 #import "AxsSupport.h"
+#import <objc/message.h>
 
 static const void *kAxsSpecularOverrideKey = &kAxsSpecularOverrideKey;
 static NSMutableSet *gBackdropViews = nil;      // 0x32770
@@ -139,8 +140,9 @@ static NSMutableSet *gSpecularViews = nil;      // 0x32778
     }
     _nativeBlurRadius = radius;
     if (filterClass) {
-        id filter = [filterClass performSelector:NSSelectorFromString(@"filterWithName:")
-                                       withObject:@"gaussianBlur"];
+        SEL filterSelector = NSSelectorFromString(@"filterWithName:");
+        id (*makeFilter)(id, SEL, id) = (id (*)(id, SEL, id))objc_msgSend;
+        id filter = makeFilter(filterClass, filterSelector, @"gaussianBlur");
         if ([filter respondsToSelector:NSSelectorFromString(@"setValue:forKey:")]) {
             [filter setValue:@(radius) forKey:@"inputRadius"];
         }
@@ -211,11 +213,11 @@ static NSMutableSet *gSpecularViews = nil;      // 0x32778
     if (!_backdropConfigured) {
         [layer setValue:@YES forKey:@"layerUsesCoreImageFilters"];
         [layer setValue:@YES forKey:@"windowServerAware"];
-        [layer setValue:self.lgGroupName forKey:@"groupName"];
+        [layer setValue:_lgGroupName forKey:@"groupName"];
         [layer setValue:@"com.axs.bigtime.glass" forKey:@"groupNamespace"];
         [layer setValue:@YES forKey:@"ignoresScreenClip"];
-        if (self.lgGroupName.length > 0) {
-            [layer setValue:self.lgGroupName forKey:@"groupName"];
+        if (_lgGroupName.length > 0) {
+            [layer setValue:_lgGroupName forKey:@"groupName"];
         }
         _backdropConfigured = YES;
     }

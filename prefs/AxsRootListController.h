@@ -3,28 +3,25 @@
 #import <QuartzCore/QuartzCore.h>
 #import <Preferences/PSListController.h>
 #import <Preferences/PSSpecifier.h>
+#import "AxsSliderCell.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface AxsRootListController : PSListController {
+@interface AxsRootListController : PSListController <AxsSliderCellHandler> {
     NSMutableDictionary * _pending;
     PSSpecifier * _colorSpecifier;
-    UIColorPickerViewController * _colorPicker;
+    __weak UIColorPickerViewController * _colorPicker;
     unsigned long long _colorSaveToken;
     id _preferenceObserver;
     NSDictionary * _displayedValues;
 }
 
 @property (strong, nonatomic) NSMutableDictionary * pending;
-@property (strong, nonatomic) PSSpecifier * colorSpecifier;
-@property (weak, nonatomic) UIColorPickerViewController * colorPicker;
+@property (strong, nonatomic, nullable) PSSpecifier * colorSpecifier;
+@property (weak, nonatomic, nullable) UIColorPickerViewController * colorPicker;
 @property (nonatomic) unsigned long long colorSaveToken;
 @property (strong, nonatomic) id preferenceObserver;
 @property (copy, nonatomic) NSDictionary * displayedValues;
-@property (readonly) unsigned long long hash;
-@property (readonly) Class superclass;
-@property (copy, readonly) NSString * description;
-@property (copy, readonly) NSString * debugDescription;
 
 - (void)viewDidLoad;
 - (void)viewWillAppear:(BOOL)arg1;
@@ -50,26 +47,13 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)axs_activateFont:(id)arg1;
 - (void)axs_chooseFont:(id)arg1;
 - (void)axs_importFont:(id)arg1;
-- (void)axs_saveFontData:(id)arg1 filename:(id)arg2 replace:(BOOL)arg3;
+- (BOOL)axs_saveFontData:(NSData *)data filename:(NSString *)filename replace:(BOOL)replace;
 - (void)documentPicker:(id)arg1 didPickDocumentsAtURLs:(id)arg2;
-- (void)btn:(id)arg1 act:(SEL)arg2 to:(id)arg3;
+- (UIBarButtonItem *)btn:(NSString *)title act:(SEL)action to:(id)target;
 - (void)openURL:(id)arg1 fallback:(id)arg2;
 - (void)openSileoRepo:(id)arg1;
 - (void)openTelegramChannel:(id)arg1;
 - (void)openQQGroup:(id)arg1;
-- (id)pending;
-- (void)setPending:(id)arg1;
-- (id)colorSpecifier;
-- (void)setColorSpecifier:(id)arg1;
-- (id)colorPicker;
-- (void)setColorPicker:(id)arg1;
-- (unsigned long long)colorSaveToken;
-- (void)setColorSaveToken:(unsigned long long)arg1;
-- (id)preferenceObserver;
-- (void)setPreferenceObserver:(id)arg1;
-- (id)displayedValues;
-- (void)setDisplayedValues:(id)arg1;
-- (void).cxx_destruct;
 
 @end
 

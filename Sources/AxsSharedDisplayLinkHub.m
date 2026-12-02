@@ -5,6 +5,8 @@
 
 #import "AxsSharedDisplayLinkHub.h"
 #import <QuartzCore/QuartzCore.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
 
 /// Registry of live clock views. The original keeps these in three globals at
 /// 0x32708 / 0x32710 / 0x32718 (main link, driver set, subscriber set).
@@ -30,7 +32,7 @@ static AxsSharedDisplayLinkHub *gHub = nil;
         if (![subscriber respondsToSelector:NSSelectorFromString(@"tick:")]) {
             continue;
         }
-        [(id)subscriber performSelector:NSSelectorFromString(@"tick:") withObject:link];
+        ((void (*)(id, SEL, id))objc_msgSend)(subscriber, NSSelectorFromString(@"tick:"), link);
     }
 }
 

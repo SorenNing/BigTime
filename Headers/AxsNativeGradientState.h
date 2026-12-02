@@ -15,8 +15,8 @@ NS_ASSUME_NONNULL_BEGIN
     UIImage * _maskImage;
     UIBezierPath * _glyphPath;
     AxsTextOutline * _outline;
-    UIView * _parent;
-    UIView * _owner;
+    __weak UIView * _parent;
+    __weak UIView * _owner;
     NSAttributedString * _text;
     NSString * _geometry;
     double _originalAlpha;

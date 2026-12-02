@@ -124,11 +124,4 @@
     [[self handler] axs_editSlider:self];
 }
 
-/// -[AxsSliderCell .cxx_destruct] @ 0xdbdc
-- (void).cxx_destruct {
-    _handler = nil;
-    _slider = nil;
-    _valueButton = nil;
-}
-
 @end

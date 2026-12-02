@@ -10,7 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (strong, nonatomic) UIBezierPath * excludedPath;
 
-- (void)drawInContext:(CGContext *)arg1;
+- (void)drawInContext:(CGContextRef)arg1;
 - (UIBezierPath *)excludedPath;
 - (void)setExcludedPath:(UIBezierPath *)arg1;
 

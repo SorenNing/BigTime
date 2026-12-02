@@ -5,9 +5,12 @@
 
 #import "AxsRootListController.h"
 #import "AxsSliderCell.h"
+#import "AxsConfig.h"
+#import "AxsSupport.h"
+#import <objc/message.h>
 #import <Preferences/PSSpecifier.h>
 #import <Preferences/PSTableCell.h>
-#import <MobileCoreServices/MobileCoreServices.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @interface AxsRootListController () <UIDocumentPickerDelegate, UIColorPickerViewControllerDelegate>
 @end
@@ -122,10 +125,14 @@
 
 /// -[AxsRootListController specifiers] @ 0x8a70
 - (NSArray *)specifiers {
-    if (!_specifiers) {
-        _specifiers = [self axs_buildSpecifiers];
+    // Use KVC for the framework cache; directly referencing the private ivar
+    // would introduce an unavailable OBJC_IVAR symbol at link time.
+    NSArray *specifiers = [self valueForKey:@"_specifiers"];
+    if (!specifiers) {
+        specifiers = [self axs_buildSpecifiers];
+        [self setValue:specifiers forKey:@"_specifiers"];
     }
-    return _specifiers;
+    return specifiers;
 }
 
 - (PSSpecifier *)axs_switchForKey:(NSString *)key title:(NSString *)title {
@@ -194,7 +201,7 @@
     PSSpecifier *mode = [self axs_switchForKey:@"BigTime.Clock.TintOverrideMode" title:@"深浅模式覆盖"];
     [mode setProperty:@[@"跟随系统", @"浅色", @"深色"] forKey:@"values"];
     [mode setProperty:@[@"system", @"light", @"dark"] forKey:@"titles"];
-    [mode setProperty:PSSegmentedCell forKey:@"cell"];
+    mode.cellType = PSSegmentCell;
     [specs addObject:mode];
 
     // ---- 字体
@@ -341,10 +348,7 @@
     if (specifier.cellType == PSButtonCell) {
         SEL action = [specifier buttonAction];
         if (action && [self respondsToSelector:action]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self performSelector:action withObject:specifier];
-#pragma clang diagnostic pop
+            ((void (*)(id, SEL, PSSpecifier *))objc_msgSend)(self, action, specifier);
         }
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         return;
@@ -484,9 +488,10 @@
 - (void)axs_importFont:(PSSpecifier *)specifier {
     UIDocumentPickerViewController *picker =
         [[UIDocumentPickerViewController alloc]
-            initWithDocumentTypes:@[@"public.font", @"public.truetype-font",
-                                    @"public.opentype-font"]
-                           inMode:UIDocumentPickerModeImport];
+            initForOpeningContentTypes:@[UTTypeFont,
+                                         [UTType typeWithIdentifier:@"public.truetype-font"],
+                                         [UTType typeWithIdentifier:@"public.opentype-font"]]
+                                asCopy:YES];
     [picker setDelegate:self];
     [self presentViewController:picker animated:YES completion:nil];
 }
@@ -565,17 +570,6 @@
 - (void)openQQGroup:(PSSpecifier *)specifier {
     [self openURL:[NSURL URLWithString:@"mqqapi://card/show_pslcard?src_type=internal&card_type=group"]
          fallback:[NSURL URLWithString:@"https://t.me/wxfx8"]];
-}
-
-#pragma mark - Teardown
-
-/// -[AxsRootListController .cxx_destruct] @ 0xdxxx
-- (void).cxx_destruct {
-    _pending = nil;
-    _colorSpecifier = nil;
-    _colorPicker = nil;
-    _preferenceObserver = nil;
-    _displayedValues = nil;
 }
 
 @end

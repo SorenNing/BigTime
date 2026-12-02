@@ -89,6 +89,8 @@ UIKIT = {'setHidden','layer','bounds','setUserInteractionEnabled','setBackground
  'setMinimumScaleFactor','setValue','value','setTitle','setAccessibilityValue',
  'setStyle','setSelectionStyle','setTintColor','setDelegate','setEditing',
  'setAccessoryType','setBackgroundView','setSeparatorStyle','view','layerClass',
+ 'navigationItem','specifierAtIndexPath:','presentViewController:animated:completion:',
+ 'dismissViewControllerAnimated:completion:',
  'setNeedsStatusBarAppearanceUpdate','reloadSpecifiers','reloadSpecifier',
  'setValue:forKey:','valueForKey:','respondsToSelector:','performSelector:',
  'isKindOfClass:','isEqual:','copy','mutableCopy','retain','release','autorelease',
@@ -155,6 +157,8 @@ def main():
     print('files checked; problems: %d' % len(out))
     for p in out:
         print('  -', p)
+    if out:
+        raise SystemExit(1)
 
 if __name__ == '__main__':
     main()
