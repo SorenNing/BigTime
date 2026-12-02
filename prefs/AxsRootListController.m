@@ -375,7 +375,6 @@
     [alert addAction:[UIAlertAction actionWithTitle:@"取消"
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
-    __weak typeof(self) weakSelf = self;
     [alert addAction:[UIAlertAction actionWithTitle:@"确定"
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *action) {
@@ -396,7 +395,6 @@
     [color getRed:&r green:&g blue:&b alpha:&a];
     NSString *hex = [NSString stringWithFormat:@"#%02X%02X%02X%02X",
                      (int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255)];
-    NSString *key = [specifier propertyForKey:@"key"];
     [self setPreferenceValue:hex specifier:specifier];
 }
 

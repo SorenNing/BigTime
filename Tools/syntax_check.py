@@ -39,7 +39,7 @@ def main():
     results = []
     for arch in ('arm64', 'arm64e'):
         base = [args.clang, '-target', arch + '-apple-ios15.0', '-isysroot', args.sdk,
-                '-fobjc-arc', '-fblocks', '-Werror', '-Wno-unused-function',
+                '-fobjc-arc', '-fblocks', '-Wall', '-Werror', '-Wno-unused-function',
                 '-I' + str(ROOT / 'Headers'), '-I' + str(ROOT / 'Sources'),
                 '-I' + args.headers, '-F' + args.sdk + '/System/Library/PrivateFrameworks']
         pch = out / ('Common-' + arch + '.pch')

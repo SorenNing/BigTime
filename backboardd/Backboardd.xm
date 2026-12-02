@@ -14,8 +14,6 @@ extern void AxsBackboarddStart(void);
 extern void AxsBackboarddReloadMask(void);
 extern void AxsBackboarddTick(void);
 
-static const char *kAxsMaskReload = "com.axs.bigtime.glass/ClockMaskReload";
-
 static void AxsReloadCallback(CFNotificationCenterRef center,
                               void *observer,
                               CFStringRef name,
