@@ -11,6 +11,48 @@ cd "$ROOT"
 rm -rf packages dist
 mkdir -p dist
 
+# Theos' bundled ldid can emit a CodeDirectory that Apple's codesign verifier
+# classifies as unsigned. Re-sign the final package payload
+# with Apple's ad-hoc signer, then rebuild the .deb before strict verification.
+# This replaces only Mach-O signatures; package control metadata and payload
+# paths/modes remain unchanged.
+resign_package() {
+  local deb="$1"
+  local tmp root rebuilt expected_package expected_version expected_arch
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/bigtime-resign.XXXXXX")"
+  root="$tmp/root"
+  rebuilt="$tmp/repacked.deb"
+  expected_package="$(dpkg-deb -f "$deb" Package)"
+  expected_version="$(dpkg-deb -f "$deb" Version)"
+  expected_arch="$(dpkg-deb -f "$deb" Architecture)"
+  dpkg-deb --raw-extract "$deb" "$root"
+
+  local -a binaries=()
+  local binary
+  while IFS= read -r -d '' binary; do
+    binaries+=("$binary")
+  done < <(find "$root" -type f \
+    \( -name '*.dylib' -o -path '*/BigTimePrefs.bundle/BigTimePrefs' \) -print0)
+  if (( ${#binaries[@]} != 3 )); then
+    echo "ERROR: expected two tweak dylibs and the prefs executable; found ${#binaries[@]}" >&2
+    printf '  %s\n' "${binaries[@]}" >&2
+    rm -rf "$tmp"
+    exit 1
+  fi
+  for binary in "${binaries[@]}"; do
+    codesign --force --sign - --timestamp=none "$binary"
+    codesign --verify --strict --verbose=2 "$binary"
+  done
+
+  dpkg-deb --build --root-owner-group "$root" "$rebuilt"
+  [[ "$(dpkg-deb -f "$rebuilt" Package)" == "$expected_package" ]]
+  [[ "$(dpkg-deb -f "$rebuilt" Version)" == "$expected_version" ]]
+  [[ "$(dpkg-deb -f "$rebuilt" Architecture)" == "$expected_arch" ]]
+  mv "$rebuilt" "$deb"
+  rm -rf "$tmp"
+  echo "Apple ad-hoc signatures verified and preserved in $(basename "$deb")"
+}
+
 build_one() {
   local scheme="$1" arch="$2" deb_arch="$3"
   local -a debs
@@ -31,8 +73,10 @@ build_one() {
     echo "ERROR: $scheme package Architecture=$actual_arch; expected $deb_arch" >&2
     exit 1
   fi
-  cp "${debs[0]}" dist/
-  echo "Built separate $scheme package: $(basename "${debs[0]}")"
+  local output="$ROOT/dist/$(basename "${debs[0]}")"
+  cp "${debs[0]}" "$output"
+  resign_package "$output"
+  echo "Built separate $scheme package: $(basename "$output")"
 }
 
 # Build each scheme from a clean tree: scheme-specific object files, install
