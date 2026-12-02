@@ -81,16 +81,16 @@ static const void *kAxsHiddenByUsKey = &kAxsHiddenByUsKey;
     if (!glass) {
         glass = [[AxsClockGlassView alloc] initWithFrame:[view bounds]];
         [glass setClockHost:view];
-        [glass setSourceLabel:view];
+        [glass setSourceLabel:(UILabel *)view];
         objc_setAssociatedObject(view, kAxsClockViewKey, glass,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         [_trackedViews addObject:view];
         [view addSubview:glass];
         [view setNeedsLayout];
     }
-    [glass setSourceLabel:view];
+    [glass setSourceLabel:(UILabel *)view];
     [glass setClockHost:view];
-    [glass syncFromSourceLabel:view];
+    [glass syncFromSourceLabel:(UILabel *)view];
     [glass setNeedsLayout];
 }
 
@@ -104,7 +104,7 @@ static const void *kAxsHiddenByUsKey = &kAxsHiddenByUsKey;
         [self updateView:view];
         return;
     }
-    [glass syncFromSourceLabel:view];
+    [glass syncFromSourceLabel:(UILabel *)view];
 }
 
 /// 0x1c164 - setters call this; it re-syncs the attached glass view.
@@ -114,7 +114,7 @@ static const void *kAxsHiddenByUsKey = &kAxsHiddenByUsKey;
         return;
     }
     [glass setNeedsLayout];
-    [glass syncFromSourceLabel:view];
+    [glass syncFromSourceLabel:(UILabel *)view];
 }
 
 #pragma mark - Stock label hiding  (0x1be84)

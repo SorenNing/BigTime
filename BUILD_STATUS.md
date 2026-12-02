@@ -4,7 +4,7 @@ This repository was reconstructed from BigTime 5.2.0-81 binaries. Static metadat
 
 A manual-only GitHub Actions workflow builds the Theos project on macOS and uploads generated deb packages. It does not install the package or restart SpringBoard. Build output is not considered device-validated until tested on a compatible device.
 
-A CI attempt on commit `9be64c34` advanced into `AxsClockGlassView.m` and found three issues: weak properties had strong ivars, a nullable path cache was cleared through a nonnull setter, and the wallpaper refresh implementation had the wrong return type. The source now marks matching weak ivars, annotates the clearable path cache nullable, and returns `NO` from the no-change refresh implementation. This correction has not yet been rebuilt.
+A CI attempt on commit `e77478e2` passed the previously failing clock-view compilation and reached `AxsClockManager.m`; the reconstructed source-label API is typed as `UILabel *` while the manager stores candidates as `UIView *`. Calls now cast only after the manager's label-classification path, preserving runtime behavior. This correction has not yet been rebuilt.
 
 Known pre-build concerns from the source archive:
 - `Tools/check.py` currently reports five selector-check false positives in `AxsRootListController.m`.
