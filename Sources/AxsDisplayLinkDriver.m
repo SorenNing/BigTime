@@ -25,9 +25,4 @@
     }
 }
 
-/// -[AxsDisplayLinkDriver .cxx_destruct] @ 0x8a40
-- (void).cxx_destruct {
-    _tickBlock = nil;
-}
-
 @end

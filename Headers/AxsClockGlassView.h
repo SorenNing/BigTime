@@ -2,6 +2,9 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 
+@class AxsTextOutline;
+@class AxsClockBackdropView;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AxsClockGlassView : UIView {
@@ -171,7 +174,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setCachedMaskGlyphPath:(id)arg1;
 - (unsigned long long)cachedMaskFontGeneration;
 - (void)setCachedMaskFontGeneration:(unsigned long long)arg1;
-- (void).cxx_destruct;
 
 @end
 

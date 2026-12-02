@@ -429,29 +429,4 @@ static double AxsLerp(double from, double to, double t) {
     }
 }
 
-#pragma mark - Teardown
-
-/// -[AxsClockGlassView .cxx_destruct] @ 0x1a0xx
-- (void).cxx_destruct {
-    _outlineLayer = nil;
-    _glassView = nil;
-    _tintView = nil;
-    _gradientLayer = nil;
-    _tintOverlayLayer = nil;
-    _tintGlyphMask = nil;
-    _displayText = nil;
-    _displayAttributedText = nil;
-    _displayFont = nil;
-    _displaySourceFont = nil;
-    _displayCTFont = nil;
-    _clockHost = nil;
-    _sourceLabel = nil;
-    _cachedMaskText = nil;
-    _cachedMaskAttributedText = nil;
-    _cachedMaskFont = nil;
-    _cachedMaskCTFont = nil;
-    _cachedMaskImage = nil;
-    _cachedMaskGlyphPath = nil;
-}
-
 @end

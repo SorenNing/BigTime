@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
     double _nativeBlurRadius;
     BOOL _backdropConfigured;
     BOOL _filterAttached;
-    I _lgId;
+    unsigned int _lgId;
     double _appliedScale;
     BOOL _parameterRefreshVariant;
     NSString * _lgFilterType;
@@ -41,7 +41,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)reapplyFilterForParameterReload;
 - (id)lgFilterType;
 - (void)setLgFilterType:(id)arg1;
-- (void).cxx_destruct;
 
 @end
 

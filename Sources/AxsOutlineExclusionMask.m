@@ -20,9 +20,4 @@
     CGContextFillPath(ctx);
 }
 
-/// -[AxsOutlineExclusionMask .cxx_destruct] @ 0xe250
-- (void).cxx_destruct {
-    _excludedPath = nil;
-}
-
 @end

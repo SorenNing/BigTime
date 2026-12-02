@@ -143,13 +143,4 @@
     [self setCachedOutlineStyle:@[@(innerWidth), @(outerWidth)]];
 }
 
-/// -[AxsTextOutline .cxx_destruct] @ 0xf4dc
-- (void).cxx_destruct {
-    _sourceMask = nil;
-    _cachedOutlineStyle = nil;
-    _sourceGlyphPath = nil;
-    _innerBand = nil;
-    _outerBand = nil;
-}
-
 @end

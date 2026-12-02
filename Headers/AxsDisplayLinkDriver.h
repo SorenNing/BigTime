@@ -14,7 +14,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)tick:(id)arg1;
 - (id /* block */)tickBlock;
 - (void)setTickBlock:(id /* block */)arg1;
-- (void).cxx_destruct;
 
 @end
 

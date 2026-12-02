@@ -2,6 +2,8 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 
+@class AxsTextOutline;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AxsNativeGradientState : NSObject {
@@ -61,7 +63,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setHidDate:(BOOL)arg1;
 - (double)originalAlpha;
 - (void)setOriginalAlpha:(double)arg1;
-- (void).cxx_destruct;
 
 @end
 

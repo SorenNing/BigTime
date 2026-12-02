@@ -13,7 +13,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)drawInContext:(CGContext *)arg1;
 - (id)excludedPath;
 - (void)setExcludedPath:(id)arg1;
-- (void).cxx_destruct;
 
 @end
 

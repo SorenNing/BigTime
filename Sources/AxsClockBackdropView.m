@@ -68,10 +68,4 @@
     }
 }
 
-/// -[AxsClockBackdropView .cxx_destruct] @ 0xd3b0
-- (void).cxx_destruct {
-    _shapeMaskImage = nil;
-    _shapeMaskView = nil;
-}
-
 @end

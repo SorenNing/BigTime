@@ -10,7 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
     UIBezierPath * _sourceGlyphPath;
     CAShapeLayer * _innerBand;
     CAShapeLayer * _outerBand;
-    CGRect _sourceCanvasSize;
+    CGSize _sourceCanvasSize;
 }
 
 @property (strong, nonatomic) UIImage * sourceMask;
@@ -34,7 +34,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setInnerBand:(id)arg1;
 - (id)outerBand;
 - (void)setOuterBand:(id)arg1;
-- (void).cxx_destruct;
 
 @end
 

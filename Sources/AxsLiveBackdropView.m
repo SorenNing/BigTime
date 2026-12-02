@@ -235,15 +235,4 @@ static NSMutableSet *gSpecularViews = nil;      // 0x32778
     [[self layer] setNeedsDisplay];
 }
 
-/// -[AxsLiveBackdropView .cxx_destruct] @ 0xc8ec
-- (void).cxx_destruct {
-    _lgGroupName = nil;
-    _specular = nil;
-    _specularBoost = nil;
-    _specularMask = nil;
-    _specularBoostMask = nil;
-    _nativeBlurLayer = nil;
-    _lgFilterType = nil;
-}
-
 @end

@@ -1,6 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
+#import "AxsLiveBackdropView.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -21,7 +22,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (id)shapeMaskImage;
 - (id)shapeMaskView;
 - (void)setShapeMaskView:(id)arg1;
-- (void).cxx_destruct;
 
 @end
 
