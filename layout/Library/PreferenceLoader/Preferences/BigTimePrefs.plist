@@ -1,0 +1,9 @@
+{
+    entry = {
+        bundle = "BigTimePrefs";
+        cell = PSLinkCell;
+        detail = "AxsRootListController";
+        icon = "icon.png";
+        label = "BigTime";
+    };
+}

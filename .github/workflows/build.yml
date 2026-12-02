@@ -1,0 +1,36 @@
+name: Build BigTime
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          git clone --depth 1 https://github.com/theos/theos.git "$RUNNER_TEMP/theos"
+          echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/theos/bin" >> "$GITHUB_PATH"
+      - name: Install iOS toolchain
+        run: |
+          "$THEOS/bin/install-theos" || true
+          brew install ldid dpkg
+      - name: Build arm64 and arm64e packages
+        run: |
+          make clean
+          make package FINALPACKAGE=1
+      - name: Verify packages
+        run: |
+          set -euo pipefail
+          find packages -name '*.deb' -print -exec dpkg-deb --info {} \;
+          test "$(find packages -name '*.deb' | wc -l | tr -d ' ')" -ge 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BigTime-debs
+          path: packages/*.deb
+          if-no-files-found: error

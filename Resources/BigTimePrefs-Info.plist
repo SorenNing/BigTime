@@ -1,0 +1,11 @@
+{
+    CFBundleDevelopmentRegion = en;
+    CFBundleExecutable = BigTimePrefs;
+    CFBundleIdentifier = "com.axs.bigtime.prefs";
+    CFBundleInfoDictionaryVersion = "6.0";
+    CFBundleName = BigTimePrefs;
+    CFBundlePackageType = BNDL;
+    CFBundleShortVersionString = "5.2.0";
+    CFBundleVersion = "81";
+    NSPrincipalClass = UIColor;
+}
