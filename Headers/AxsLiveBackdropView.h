@@ -26,11 +26,11 @@ NS_ASSUME_NONNULL_BEGIN
 + (Class)layerClass;
 - (id)lgEffectiveFilterType;
 - (id)initWithFrame:(CGRect)arg1;
-- (id)initWithFrame:(CGRect)arg1 groupName:(id)arg2;
-- (id)initWithFrame:(CGRect)arg1 groupName:(id)arg2 filterType:(id)arg3;
+- (instancetype)initWithFrame:(CGRect)arg1 groupName:(NSString * _Nullable)arg2;
+- (instancetype)initWithFrame:(CGRect)arg1 groupName:(NSString * _Nullable)arg2 filterType:(NSString * _Nullable)arg3;
 - (void)dealloc;
 - (void)didMoveToWindow;
-- (void)traitCollectionDidChange:(id)arg1;
+- (void)traitCollectionDidChange:(UITraitCollection * _Nullable)arg1;
 - (NSNumber *)lgSpecularEnabledOverride;
 - (void)setLgSpecularEnabledOverride:(NSNumber *)arg1;
 - (void)layoutSubviews;

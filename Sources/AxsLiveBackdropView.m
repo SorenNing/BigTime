@@ -29,14 +29,14 @@ static NSMutableSet *gSpecularViews = nil;      // 0x32778
 }
 
 /// -[AxsLiveBackdropView initWithFrame:groupName:] @ 0xae00
-- (instancetype)initWithFrame:(CGRect)frame groupName:(NSString *)groupName {
+- (instancetype)initWithFrame:(CGRect)frame groupName:(NSString * _Nullable)groupName {
     return [self initWithFrame:frame groupName:groupName filterType:nil];
 }
 
 /// -[AxsLiveBackdropView initWithFrame:groupName:filterType:] @ 0xae08
 - (instancetype)initWithFrame:(CGRect)frame
-                    groupName:(NSString *)groupName
-                   filterType:(NSString *)filterType {
+                    groupName:(NSString * _Nullable)groupName
+                   filterType:(NSString * _Nullable)filterType {
     self = [super initWithFrame:frame];
     if (self) {
         _lgGroupName = [groupName copy];
@@ -69,7 +69,7 @@ static NSMutableSet *gSpecularViews = nil;      // 0x32778
 }
 
 /// -[AxsLiveBackdropView traitCollectionDidChange:] @ 0xb400
-- (void)traitCollectionDidChange:(UITraitCollection *)previous {
+- (void)traitCollectionDidChange:(UITraitCollection * _Nullable)previous {
     [super traitCollectionDidChange:previous];
     if (previous.userInterfaceStyle != self.traitCollection.userInterfaceStyle) {
         [self applyFilters];
