@@ -5,15 +5,15 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AxsDisplayLinkDriver : NSObject {
-    id /* block */ _tickBlock;
+    void (^_tickBlock)(void);
 }
 
-@property (copy, nonatomic) id /* block */ tickBlock;
+@property (copy, nonatomic) void (^tickBlock)(void);
 
-- (id)initWithTickBlock:(id /* block */)arg1;
+- (instancetype)initWithTickBlock:(void (^)(void))arg1;
 - (void)tick:(id)arg1;
-- (id /* block */)tickBlock;
-- (void)setTickBlock:(id /* block */)arg1;
+- (void (^)(void))tickBlock;
+- (void)setTickBlock:(void (^)(void))arg1;
 
 @end
 
