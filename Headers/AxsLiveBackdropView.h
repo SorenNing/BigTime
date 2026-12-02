@@ -31,16 +31,16 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)dealloc;
 - (void)didMoveToWindow;
 - (void)traitCollectionDidChange:(id)arg1;
-- (id)lgSpecularEnabledOverride;
-- (void)setLgSpecularEnabledOverride:(id)arg1;
+- (NSNumber *)lgSpecularEnabledOverride;
+- (void)setLgSpecularEnabledOverride:(NSNumber *)arg1;
 - (void)layoutSubviews;
 - (void)updateNativeBlurOverlayWithRadius:(double)arg1 filterClass:(Class)arg2;
 - (void)updateSpecular;
 - (void)applySpecularAngle:(double)arg1;
 - (void)applyFilters;
 - (void)reapplyFilterForParameterReload;
-- (id)lgFilterType;
-- (void)setLgFilterType:(id)arg1;
+- (NSString *)lgFilterType;
+- (void)setLgFilterType:(NSString *)arg1;
 
 @end
 

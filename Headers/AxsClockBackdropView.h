@@ -17,11 +17,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (id)initWithFrame:(CGRect)arg1;
 - (void)setCornerRadius:(double)arg1;
-- (void)setShapeMaskImage:(id)arg1;
+- (void)setShapeMaskImage:(UIImage *)arg1;
 - (double)cornerRadius;
-- (id)shapeMaskImage;
-- (id)shapeMaskView;
-- (void)setShapeMaskView:(id)arg1;
+- (UIImage *)shapeMaskImage;
+- (UIImageView *)shapeMaskView;
+- (void)setShapeMaskView:(UIImageView *)arg1;
 
 @end
 

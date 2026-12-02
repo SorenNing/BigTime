@@ -22,18 +22,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)updateWithGlyphPath:(id)arg1 canvasSize:(CGSize)arg2 fontSize:(double)arg3 singleLayer:(BOOL)arg4;
 - (void)updateWithMask:(id)arg1 fontSize:(double)arg2 singleLayer:(BOOL)arg3;
-- (id)sourceMask;
-- (void)setSourceMask:(id)arg1;
-- (id)cachedOutlineStyle;
-- (void)setCachedOutlineStyle:(id)arg1;
-- (id)sourceGlyphPath;
-- (void)setSourceGlyphPath:(id)arg1;
+- (UIImage *)sourceMask;
+- (void)setSourceMask:(UIImage *)arg1;
+- (NSArray *)cachedOutlineStyle;
+- (void)setCachedOutlineStyle:(NSArray *)arg1;
+- (UIBezierPath *)sourceGlyphPath;
+- (void)setSourceGlyphPath:(UIBezierPath *)arg1;
 - (CGSize)sourceCanvasSize;
 - (void)setSourceCanvasSize:(CGSize)arg1;
-- (id)innerBand;
-- (void)setInnerBand:(id)arg1;
-- (id)outerBand;
-- (void)setOuterBand:(id)arg1;
+- (CAShapeLayer *)innerBand;
+- (void)setInnerBand:(CAShapeLayer *)arg1;
+- (CAShapeLayer *)outerBand;
+- (void)setOuterBand:(CAShapeLayer *)arg1;
 
 @end
 
